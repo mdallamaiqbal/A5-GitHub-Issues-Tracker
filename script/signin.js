@@ -4,7 +4,7 @@ document.getElementById('sign-in').addEventListener('click', ()=>{
    const inputPassword=document.getElementById('input-password');
    const password=inputPassword.value ;
    if(admin === 'admin' && password =='admin123' ){
-    window.location.assign('./index.html')
+    window.location.assign('./dashboard.html')
    }else{
      alert('SignIN failed')
      return
