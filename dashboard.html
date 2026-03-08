@@ -49,20 +49,20 @@
     </header>
     <main>
         <section class="p-2 mt-14">
-            <div class="bg-[#FFFFFF] rounded-lg shadow-lg p-6 max-w-[1110px] mx-auto">
+            <div class="bg-[#FFFFFF] rounded-lg shadow-lg p-6 max-w-[1400px] mx-auto">
             <button id="all" class="px-9 btn btn-primary">All</button>
             <button id="open" class="px-9 btn ">Open</button>
             <button id="closed" class="px-9 btn ">Closed</button>
             </div>
         </section>
         <section class="mt-4 p-2">
-            <div class="bg-[#FFFFFF] max-w-[1110px] mx-auto rounded-lg shadow-lg p-6 flex flex-wrap gap-3 justify-between">
+            <div class="bg-[#FFFFFF] max-w-[1400px] mx-auto rounded-lg shadow-lg p-6 flex flex-wrap gap-3 justify-between">
                <div class="flex gap-2">
                  <div class="w-[50px]  bg-[#ECE4FF] rounded-full p-3">
                     <img src="./assets/Aperture.png"  alt="">
                  </div>
                 <div>
-                    <h2 class="text-xl font-semibold">50 Issues</h2>
+                    <h2 class="Issues text-xl font-semibold"></h2>
                     <p class="text-[#64748B]">Track and manage your project issues</p>
                 </div>
                </div>
@@ -78,26 +78,13 @@
                </div>
             </div>
         </section>
-        <section class="bg-[#FBFBFB] shadow-md p-2 max-w-[1110px] mx-auto rounded-lg">
-            <div class="p-6 grid grid-cols-4">
-              <div class="card bg-[#FFF] shadow-lg space-y-3">
-                 <div class="flex justify-between pt-4 px-4">
-                   <img src="./assets/Open-Status.png" class="w-[24px]" alt="">
-                    <h3 class="bg-[#FEECEC] text-[#EF4444] py-1 px-5 rounded-full">HIGH</h3>
-                 </div>
-                 <h2 class="font-semibold px-4">Fix navigation menu on mobile devices</h2>
-                 <p class="text-[#64748B] text-sm px-4">The navigation menu doesn't collapse properly on mobile devices...</p>
-                 <div class="px-4">
-                    <span class="bg-[#FEECEC] text-[#EF4444] p-2 rounded-full font-medium text-sm"><i class="fa-solid fa-bug"></i> BUG</span>
-                    <span class="bg-[#FFF8DB] text-[#D97706] p-2 rounded-full font-medium text-sm"><i class="fas fa-life-ring"></i> help wanted</span>
-                 </div>
-                 <hr class="border border-[#E4E4E7]">
-                 <p class="px-4 text-[#64748B] text-sm">#1by john_doe</p>
-                 <p class="px-4 text-[#64748B] text-sm pb-4">1/15/2024</p>
-              </div>
+        <section class="bg-[#FBFBFB] shadow-md p-2 max-w-[1400px] mx-auto rounded-lg">
+            <div id="card-container" class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+             
             </div>
         </section>
     </main>
+    <script src="./script/dashboard.js"></script>
 </body>
 
 </html>
