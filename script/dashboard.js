@@ -15,7 +15,7 @@ const loadIssues=()=>{
 const disPlayIssues=(cards)=>{
      const cardContainer=document.getElementById('card-container');
      cardContainer.innerHTML="";
-     issueCount(cards)
+     issueCount(cards);
     cards.forEach(card=>{
         const img=card.status==="open"?"./assets/Open-Status.png" :"./assets/Closed-Status.png"
         const border=card.status==="open"?"border-t-3 border-[#00A96E]":"border-t-3 border-[#A855F7]"
