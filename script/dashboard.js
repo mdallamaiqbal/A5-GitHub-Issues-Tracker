@@ -6,11 +6,13 @@ const searchInput=document.getElementById('input-search');
 const searchBtn=document.getElementById('search-btn');
 let allIssues=[];
 const loadIssues=()=>{
+    spinner(true);
     const url="https://phi-lab-server.vercel.app/api/v1/lab/issues";
     fetch(url).then(res=>res.json())
     .then(data=>{
         allIssues=data.data;
         disPlayIssues(allIssues);
+         spinner(false);
     }
     )
 }
@@ -43,6 +45,16 @@ const disPlayIssues=(cards)=>{
         `
         cardContainer.append(cardContent);
     })
+}
+const spinner=(status)=>{
+    if(status==true){
+        document.getElementById("loading").classList.remove("hidden")
+        document.getElementById("loading").classList.add("card-container")
+    }
+    else{
+         document.getElementById("loading").classList.add("hidden")
+        document.getElementById("loading").classList.remove("card-container")
+    }
 }
 const loadModal=(id)=>{
     const url=`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`
@@ -108,7 +120,8 @@ closedBtn.addEventListener("click",()=>{
 });
 searchBtn.addEventListener('click',()=>{
     const searchValue=searchInput.value.trim().toLowerCase();
-    fetch(` https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchValue}`)
+    spinner(true);
+    fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchValue}`)
     .then(res=>res.json())
     .then(data=>{
         const searchData=data.data;
@@ -116,12 +129,14 @@ searchBtn.addEventListener('click',()=>{
             title.title.toLowerCase().includes(searchValue)
         )
         if(filterSearch.length===0){
+            spinner(false);
             alert("Issue Not Found");
             disPlayIssues(allIssues);
             searchInput.value="";
             return
         }
        disPlayIssues(filterSearch);
+       spinner(false);
        searchInput.value="";
     })
     
