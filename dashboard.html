@@ -28,6 +28,7 @@
 </head>
 
 <body>
+    
     <header class="px-20 py-5 bg-[#FFFFFF] shadow-md flex flex-col gap-4 lg:flex-row lg:gap-0 justify-between items-center">
         <div class="flex items-center gap-1">
             <img src="./assets/github-logo.png" class="w-[36px]" alt="logo">
@@ -44,7 +45,7 @@
                 </svg>
                 <input id="input-search" type="search" required placeholder="Search" />
             </label>
-            <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Issue</button>
+            <button id="search-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Issue</button>
         </div>
     </header>
     <main>
@@ -83,6 +84,20 @@
              
             </div>
         </section>
+       <!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+<dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold">Hello!</h3>
+    <p class="py-4">Press ESC key or click the button below to close</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
     </main>
     <script src="./script/dashboard.js"></script>
 </body>

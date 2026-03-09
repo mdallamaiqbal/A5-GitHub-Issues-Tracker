@@ -1,7 +1,9 @@
 const allBtn=document.getElementById("all");
 const openBtn=document.getElementById("open");
 const closedBtn=document.getElementById("closed");
-const issues=document.querySelector(".Issues")
+const issues=document.querySelector(".Issues");
+const searchInput=document.getElementById('input-search');
+const searchBtn=document.getElementById('search-btn');
 let allIssues=[];
 const loadIssues=()=>{
     const url="https://phi-lab-server.vercel.app/api/v1/lab/issues";
@@ -17,15 +19,15 @@ const disPlayIssues=(cards)=>{
      cardContainer.innerHTML="";
      issueCount(cards);
     cards.forEach(card=>{
-        const img=card.status==="open"?"./assets/Open-Status.png" :"./assets/Closed-Status.png"
+        const bgTextColor=card.status==="open"?"text-xl text-[#00A96E] bg-[#CBFADB]" :"text-xl text-[#A855F7] bg-[#F0E2FF]"
         const border=card.status==="open"?"border-t-3 border-[#00A96E]":"border-t-3 border-[#A855F7]"
         const priorityColor=card.priority ==='high'?"bg-[#FEECEC] text-[#EF4444]"
         :card.priority ==='medium'?"bg-[#FFF6D1] text-[#F59E0B]":"bg-[#EEEFF2] text-[#9CA3AF]"
         const cardContent=document.createElement('div');
         cardContent.innerHTML=`
-          <div class="card bg-[#FFF] h-full shadow-lg space-y-3 ${border}">
+          <div onclick="my_modal_5.showModal()" class="card bg-[#FFF] h-full shadow-lg space-y-3 ${border}">
                  <div class="flex justify-between pt-4 px-4">
-                   <img src="${img}" class="w-[24px]" alt="">
+                    <div class="w-[24px] h-[24px] p-4  rounded-full flex items-center justify-center ${bgTextColor}"><i class="fa-regular fa-circle-check "></i></div>
                     <h3 class="${priorityColor} py-1 px-5 rounded-full">${card.priority.toUpperCase()}</h3>
                  </div>
                  <h2 class="font-semibold px-4">${card.title}</h2>
@@ -39,9 +41,7 @@ const disPlayIssues=(cards)=>{
                  <p class="px-4 text-[#64748B] text-sm pb-4">${card.createdAt}</p>
               </div>
         `
-        cardContainer.append(cardContent)
-       
-        
+        cardContainer.append(cardContent);
     })
 }
 loadIssues()
@@ -70,3 +70,23 @@ closedBtn.addEventListener("click",()=>{
     const closedIssues=allIssues.filter(issue=>issue.status==="closed");
     disPlayIssues(closedIssues);
 });
+searchBtn.addEventListener('click',()=>{
+    const searchValue=searchInput.value.trim().toLowerCase();
+    fetch(` https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchValue}`)
+    .then(res=>res.json())
+    .then(data=>{
+        const searchData=data.data;
+        const filterSearch=searchData.filter(title=>
+            title.title.toLowerCase().includes(searchValue)
+        )
+        if(filterSearch.length===0){
+            alert("Issue Not Found");
+            disPlayIssues(allIssues);
+            searchInput.value="";
+            return
+        }
+       disPlayIssues(filterSearch);
+       searchInput.value="";
+    })
+    
+})
